@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Compound Interest Layout</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: Calibri, sans-serif;
+        font-size: 27px;
+        font-weight: bold;
+        background: #fff;
+      }
+      .container {
+        max-width: 1120px;
+        margin: auto;
+        display: flex;
+        gap: 0px;
+        border-radius: 12px;
+        padding: 50px 86px;
+        position: relative;
+      }
+      .arrow-col {
+        width: 40px;
+        position: relative;
+        margin-right: 10px;
+      }
+      .left-col {
+        flex: 1.2;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .right-col {
+        flex: 1.2;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding-left: 54px;
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .bracket {
+        background: #ffeaea;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+      }
+      .fraction {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 5px;
+      }
+      .varbox {
+        padding: 3px 17px;
+        border-radius: 6px;
+        display: inline-block;
+        margin: 0 4px;
+      }
+      .numbox {
+        background: #ffffff;
+        padding: 2px 12px;
+        border-radius: 6px;
+        display: inline-block;
+        margin: 0 4px;
+        z-index: 2;
+      }
+      .highlight {
+        background: #1bad83;
+        color: white;
+        padding: 2px 12px;
+        border-radius: 6px;
+        font-size: 30px;
+      }
+      .dashed-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        position: relative;
+        align-items: center;
+      }
+      .blackbox {
+        background: #222;
+        color: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        display: flex;
+        gap: 31px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="arrow-col"></div>
+      <div class="left-col">
+        <div class="step">
+          <span class="numbox" id="P">(P)</span>
+          <span>=</span>
+          <div class="bracket">
+            <span class="thirdBracket">[</span> 1 +
+            <span class="fraction">
+              <span class="top varbox R">r</span>
+              <span class="bottom">100</span>
+            </span>
+            <span class="thirdBracket">]</span> <sup>3</sup>
+          </div>
+          <span>=</span>
+          <span class="numbox">13310</span>
+        </div>
+        <div
+          style="
+            position: relative;
+            left: 130px;
+            display: flex;
+            flex-direction: column;
+            row-gap: 10px;
+          "
+        >
+          <div class="step">
+            <div class="bracket">
+              <span class="thirdBracket">[</span> 1 +
+              <span class="fraction">
+                <span class="top varbox R">r</span>
+                <span class="bottom">100</span>
+              </span>
+              <span class="thirdBracket">]</span><sup>3</sup>
+            </div>
+            <span>=</span>
+            <span class="fraction">
+              <span class="top">13310</span>
+              <span class="bottom">10000</span>
+            </span>
+          </div>
+          <div class="step">
+            <div class="bracket">
+              <span class="thirdBracket">[</span> 1 +
+              <span class="fraction">
+                <span class="top varbox R">r</span>
+                <span class="bottom">100</span>
+              </span>
+              <span class="thirdBracket">]</span><sup>3</sup>
+            </div>
+            <span>=</span>
+            <span class="fraction">
+              <span class="top">13310</span>
+              <span class="bottom">10000</span>
+            </span>
+          </div>
+          <div class="dashed-container">
+            <div class="bracket">
+              <span class="thirdBracket">[</span> 1 +
+              <span class="fraction">
+                <span class="top varbox R">r</span>
+                <span class="bottom">100</span>
+              </span>
+              <span class="thirdBracket">]</span>
+            </div>
+            <span>=</span>
+            <span class="fraction">
+              <span class="top"><span class="numbox num6">11</span></span>
+              <span class="bottom"><span class="numbox num5">10</span></span>
+            </span>
+            <div class="dashed-line"></div>
+            <div class="step">
+              <span class="blackbox-inline"
+                >11³ = 1331 10³ = 1000 (scaled values)</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="varbox R">r</span>
+          <span>=</span>
+          <span class="fraction">
+            <span class="top"><span class="numbox num1">11</span></span>
+            <span class="bottom"><span class="numbox num5">10</span></span>
+          </span>
+          <span>× 100</span>
+          <span class="varbox R" style="margin-left: 80px">r</span>
+          <span>=</span>
+          <span class="numbox">10%</span>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="blackbox" style="padding-left: 35px">
+          Principal = 10000<br />
+          Time (years) = 3<br />
+          Amount = 13310<br />
+        </div>
+        <div
+          style="
+            position: relative;
+            left: 126px;
+            display: flex;
+            flex-direction: column;
+            row-gap: 20px;
+          "
+        >
+          <div class="calc-line">
+            <span>=</span>
+            <span class="numbox">10000</span>
+            <span class="bracket">
+              <span class="thirdBracket">[</span>1 +
+              <span class="fraction">
+                <span class="top">10</span>
+                <span class="bottom">100</span>
+              </span>
+              <span class="thirdBracket">]</span> <sup>3</sup>
+            </span>
+          </div>
+          <div class="calc-line">
+            <span>=</span>
+            <span class="numbox">10000</span>
+            <span>×</span>
+            <span class="fraction">
+              <span class="top">11</span>
+              <span class="bottom">10</span>
+            </span>
+            <span>×</span>
+            <span class="fraction">
+              <span class="top">11</span>
+              <span class="bottom">10</span>
+            </span>
+          </div>
+          <div class="calc-line">
+            <span>=</span>
+            <span class="highlight">13310</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
